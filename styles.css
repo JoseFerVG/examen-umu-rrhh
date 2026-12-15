@@ -896,3 +896,139 @@ body {
     width: 95px;
   }
 }
+
+
+/* ---------- Guardado local, Banco 179 e Historial ---------- */
+.nb-saved-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--nb-ok-text);
+  background: var(--nb-ok-bg);
+  border: 1px solid var(--nb-ok-border);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.nb-pdf-badge.is-bank {
+  background: #ede7f6;
+  color: #5e35b1;
+  font-size: 0.72rem;
+}
+
+.nb-link-clear {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--nb-text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+  border-radius: 6px;
+}
+
+.nb-link-clear:hover {
+  color: var(--nb-bad-text);
+  background: var(--nb-bad-bg);
+}
+
+.nb-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.nb-history-empty {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--nb-text-muted);
+  line-height: 1.45;
+}
+
+.nb-history-item {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: var(--nb-surface-alt);
+  border: 1px solid var(--nb-border);
+  border-radius: 12px;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.nb-history-item:hover {
+  border-color: var(--nb-primary);
+  background: #f4f8fe;
+}
+
+.nb-history-item.is-active {
+  border-color: var(--nb-primary);
+  background: var(--nb-primary-soft);
+}
+
+.nb-history-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nb-history-title {
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--nb-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nb-history-date {
+  font-size: 0.71rem;
+  color: var(--nb-text-muted);
+}
+
+.nb-history-grade {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.nb-history-grade.is-pass {
+  background: var(--nb-ok-bg);
+  color: var(--nb-ok-text);
+}
+
+.nb-history-grade.is-fail {
+  background: var(--nb-bad-bg);
+  color: var(--nb-bad-text);
+}
+
+.nb-history-banner {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: var(--nb-amber-bg);
+  border: 1px solid #f6d365;
+  color: #6b3b00;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 560px) {
+  .nb-saved-pill {
+    display: none;
+  }
+}

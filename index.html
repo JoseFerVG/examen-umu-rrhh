@@ -192,8 +192,21 @@
         </div>
       </div>
 
-      <!-- Mapa rápido de preguntas -->
-      <div class="nb-question-dots" id="question-dots" aria-label="Navegación rápida de preguntas"></div>
+      <!-- Navegación rápida compacta de preguntas -->
+      <div class="nb-nav-strip" id="nav-strip">
+        <div class="nb-question-dots" id="question-dots" aria-label="Navegación rápida de preguntas"></div>
+        <div class="nb-nav-strip-tools" id="nav-strip-tools" hidden>
+          <input
+            type="number"
+            id="jump-input"
+            class="nb-jump-input"
+            min="1"
+            placeholder="Ir a #"
+            aria-label="Ir a número de pregunta"
+          />
+          <button type="button" class="nb-map-toggle" id="btn-toggle-map">Mapa ▾</button>
+        </div>
+      </div>
 
       <!-- Contenedor de preguntas -->
       <section class="nb-questions-area" id="questions-list" aria-live="polite"></section>

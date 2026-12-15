@@ -27,6 +27,10 @@
 
   // DOM refs
   const questionsListEl = document.getElementById("questions-list");
+  const navStripEl = document.getElementById("nav-strip");
+  const navStripToolsEl = document.getElementById("nav-strip-tools");
+  const btnToggleMapEl = document.getElementById("btn-toggle-map");
+  const jumpInputEl = document.getElementById("jump-input");
   const questionDotsEl = document.getElementById("question-dots");
   const cardNavEl = document.getElementById("card-nav");
   const cardCounterEl = document.getElementById("card-counter");
@@ -289,12 +293,20 @@
   function renderDots(questions, currentAnswers, showGrades) {
     if (state.view !== "tarjeta" || questions.length === 0) {
       questionDotsEl.innerHTML = "";
-      questionDotsEl.hidden = true;
+      navStripEl.hidden = true;
       return;
     }
 
-    questionDotsEl.hidden = false;
+    navStripEl.hidden = false;
+    navStripToolsEl.hidden = questions.length <= 22;
+    if (questions.length <= 22) {
+      navStripEl.classList.remove("is-expanded");
+      btnToggleMapEl.textContent = "Mapa ▾";
+    }
+    jumpInputEl.max = String(questions.length);
+
     questionDotsEl.innerHTML = "";
+    let currentBtn = null;
 
     questions.forEach((q, idx) => {
       const btn = document.createElement("button");
@@ -302,7 +314,10 @@
       btn.className = "nb-dot-btn";
       btn.textContent = String(idx + 1);
 
-      if (idx === state.currentIndex) btn.classList.add("is-current");
+      if (idx === state.currentIndex) {
+        btn.classList.add("is-current");
+        currentBtn = btn;
+      }
 
       const sel = currentAnswers[q.key];
       if (sel) {
@@ -321,6 +336,12 @@
 
       questionDotsEl.appendChild(btn);
     });
+
+    if (currentBtn && !navStripEl.classList.contains("is-expanded")) {
+      requestAnimationFrame(() => {
+        currentBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      });
+    }
   }
 
   function renderHistoryList() {
@@ -396,7 +417,7 @@
     questionsListEl.innerHTML = "";
 
     if (questions.length === 0 && state.activeTab === "falladas" && !historyItem) {
-      questionDotsEl.hidden = true;
+      navStripEl.hidden = true;
       cardNavEl.hidden = true;
       examSubmitBarEl.hidden = true;
       summaryCardEl.hidden = true;
@@ -866,6 +887,22 @@
     saveHistory();
     render();
   });
+  btnToggleMapEl.addEventListener("click", () => {
+    const expanded = navStripEl.classList.toggle("is-expanded");
+    btnToggleMapEl.textContent = expanded ? "Cerrar ▴" : "Mapa ▾";
+  });
+
+  jumpInputEl.addEventListener("change", () => {
+    const total = getActiveQuestions().length;
+    const val = parseInt(jumpInputEl.value, 10);
+    if (!Number.isNaN(val) && val >= 1 && val <= total) {
+      state.currentIndex = val - 1;
+      jumpInputEl.value = "";
+      saveSession();
+      render();
+    }
+  });
+
   studentNameEl.addEventListener("input", saveStudentInfo);
 
   // Init

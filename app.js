@@ -97,9 +97,12 @@
   function loadSession() {
     const saved = safeParse(STORAGE_SESSION, null);
     if (!saved || typeof saved !== "object") return { ...defaultSession };
+    const validTabs = ["enero-2025", "junio-2024", "banco-179", "aleatorio-20", "falladas"];
+    const activeTab = validTabs.includes(saved.activeTab) ? saved.activeTab : "enero-2025";
     return {
       ...defaultSession,
       ...saved,
+      activeTab,
       answers: saved.answers && typeof saved.answers === "object" ? saved.answers : {},
       randomPool: Array.isArray(saved.randomPool) ? saved.randomPool : [],
     };
@@ -256,9 +259,20 @@
         }));
     }
 
-    // 'falladas'
-    const map = buildQuestionMap();
-    return state.mistakes.map((k) => map[k]).filter(Boolean);
+    if (state.activeTab === "falladas") {
+      const map = buildQuestionMap();
+      return state.mistakes.map((k) => map[k]).filter(Boolean);
+    }
+
+    // Fallback seguro si llega un tabId desconocido
+    state.activeTab = "enero-2025";
+    const exam = EXAMS["enero-2025"];
+    return exam.questions.map((q) => ({
+      ...q,
+      examId: exam.id,
+      examShort: exam.shortTitle,
+      key: qKey(exam.id, q.number),
+    }));
   }
 
   function getActiveTitle(tabId = state.activeTab) {

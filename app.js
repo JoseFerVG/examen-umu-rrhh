@@ -259,6 +259,10 @@
         }));
     }
 
+    if (state.activeTab === "consejos") {
+      return [];
+    }
+
     if (state.activeTab === "falladas") {
       const map = buildQuestionMap();
       return state.mistakes.map((k) => map[k]).filter(Boolean);
@@ -480,16 +484,6 @@
       sheetSubtitleEl.textContent = getActiveTitle();
     }
 
-    const questions = getActiveQuestions();
-    if (state.currentIndex >= questions.length) {
-      state.currentIndex = Math.max(0, questions.length - 1);
-    }
-
-    const activeAnswers = historyItem ? historyItem.answers || {} : state.answers;
-    const isGradedView = Boolean(historyItem) || state.mode === "estudio" || state.submitted;
-
-    questionsListEl.innerHTML = "";
-
     if (state.activeTab === "consejos" && !historyItem) {
       studioPillEl.textContent = "Guía de estudio";
       navStripEl.hidden = true;
@@ -499,6 +493,16 @@
       renderTipsSection();
       return;
     }
+
+    const questions = getActiveQuestions();
+    if (state.currentIndex >= questions.length) {
+      state.currentIndex = Math.max(0, questions.length - 1);
+    }
+
+    const activeAnswers = historyItem ? historyItem.answers || {} : state.answers;
+    const isGradedView = Boolean(historyItem) || state.mode === "estudio" || state.submitted;
+
+    questionsListEl.innerHTML = "";
 
     if (questions.length === 0 && state.activeTab === "falladas" && !historyItem) {
       navStripEl.hidden = true;

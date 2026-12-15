@@ -1140,3 +1140,94 @@ body {
     display: none;
   }
 }
+
+
+/* ---------- Sección Consejos y Sesgos ---------- */
+.nb-pdf-badge.is-tips {
+  background: #e8f5e9;
+  color: #137333;
+  font-size: 0.95rem;
+}
+
+.nb-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.nb-tip-card {
+  background: var(--nb-surface-alt);
+  border: 1px solid var(--nb-border);
+  border-radius: 16px;
+  padding: 1rem 1.15rem;
+}
+
+.nb-tip-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+.nb-tip-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--nb-primary);
+  background: var(--nb-primary-soft);
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+
+.nb-tip-card h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--nb-text);
+}
+
+.nb-tip-card p,
+.nb-tip-card li {
+  font-size: 0.86rem;
+  color: var(--nb-text-muted);
+  line-height: 1.5;
+}
+
+.nb-tip-card p {
+  margin: 0 0 0.5rem;
+}
+
+.nb-tip-card ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.nb-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.nb-stat-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--nb-surface);
+  border: 1px solid var(--nb-border);
+  border-radius: 10px;
+  padding: 0.35rem 0.65rem;
+  color: var(--nb-text);
+}
+
+.nb-stat-pill strong {
+  color: var(--nb-primary);
+}
+
+@media (max-width: 720px) {
+  .nb-tips-grid {
+    grid-template-columns: 1fr;
+  }
+}

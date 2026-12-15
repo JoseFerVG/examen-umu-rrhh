@@ -97,7 +97,7 @@
   function loadSession() {
     const saved = safeParse(STORAGE_SESSION, null);
     if (!saved || typeof saved !== "object") return { ...defaultSession };
-    const validTabs = ["enero-2025", "junio-2024", "banco-179", "aleatorio-20", "falladas"];
+    const validTabs = ["enero-2025", "junio-2024", "banco-179", "aleatorio-20", "consejos", "falladas"];
     const activeTab = validTabs.includes(saved.activeTab) ? saved.activeTab : "enero-2025";
     return {
       ...defaultSession,
@@ -280,6 +280,7 @@
     if (tabId === "junio-2024") return EXAMS["junio-2024"].title;
     if (tabId === "banco-179") return "Banco completo de preguntas (179 preguntas)";
     if (tabId === "aleatorio-20") return "Test aleatorio (20 preguntas del banco)";
+    if (tabId === "consejos") return "Consejos y sesgos detectados en los tipo test";
     return "Repaso de preguntas falladas";
   }
 
@@ -288,6 +289,7 @@
     if (tabId === "junio-2024") return "21 Junio 2024";
     if (tabId === "banco-179") return "Banco 179 preg.";
     if (tabId === "aleatorio-20") return "Test aleatorio (20)";
+    if (tabId === "consejos") return "Consejos y Sesgos";
     return "Repaso falladas";
   }
 
@@ -302,6 +304,64 @@
       btn.classList.toggle("active", btn.dataset.view === state.view);
     });
     btnNewRandomEl.hidden = Boolean(state.viewingHistoryId) || state.activeTab !== "aleatorio-20";
+  }
+
+  function renderTipsSection() {
+    questionsListEl.innerHTML = `
+      <div class="nb-tips-grid">
+        <article class="nb-tip-card is-wide">
+          <span class="nb-tip-kicker">Análisis real del banco (179 preguntas UMU)</span>
+          <h3>Sesgos detectados en los exámenes de RRHH I</h3>
+          <p>Al analizar las 179 preguntas reales del banco con sus respuestas correctas, aparecen varios patrones claros que ayudan a desempatar cuando dudas entre dos opciones:</p>
+          <div class="nb-stat-pills">
+            <span class="nb-stat-pill">Opción más larga correcta: <strong>34,6%</strong> (62/179)</span>
+            <span class="nb-stat-pill">Letras A + B juntas: <strong>53,1%</strong> (A 26,3% · B 26,8%)</span>
+            <span class="nb-stat-pill">Letras C + D juntas: <strong>46,9%</strong> (C 24,0% · D 22,9%)</span>
+            <span class="nb-stat-pill">Con «siempre / nunca / sólo»: <strong>26,7%</strong> acierto (4/15)</span>
+          </div>
+          <ul style="margin-top:0.75rem;">
+            <li><strong>La opción más larga y precisa gana más veces:</strong> 1 de cada 3 respuestas correctas (34,6%, frente al 25% del azar) es la más extensa porque el profesor añade los matices exactos para que no sea impugnable.</li>
+            <li><strong>Cuidado con los absolutos («siempre», «nunca», «sólo», «únicamente»):</strong> suelen usarse para fabricar distractores falsos (p. ej. <em>«siempre produce buenos resultados»</em> o <em>«sólo se ocupa de la parte económica»</em>).</li>
+            <li><strong>Comodines clásicos:</strong> en este banco, <em>«Todas las anteriores»</em> (0/1) y <em>«Ninguna de las anteriores»</em> (0/2) han sido trampa; en cambio, <em>«La a) y la b) son correctas»</em> sí suele ser buena cuando ambas frases son ciertas.</li>
+          </ul>
+        </article>
+
+        <article class="nb-tip-card">
+          <span class="nb-tip-kicker">Trampas favoritas de RRHH I (UMU)</span>
+          <h3>Conceptos que suelen cruzar a propósito</h3>
+          <ul>
+            <li><strong>Ética:</strong> <em>Kantiana</em> = respeto/deber hacia el empleado; <em>Utilitarismo</em> = beneficio para la mayoría. En los test los intercambian mucho.</li>
+            <li><strong>Diseño de puestos:</strong> <em>Enriquecimiento</em> = vertical (+ responsabilidad y autonomía); <em>Ampliación</em> = horizontal (+ tareas del mismo nivel).</li>
+            <li><strong>Conocimiento:</strong> <em>Tácito</em> = práctico y difícil de transmitir; <em>Explícito</em> = codificable y comunicable a terceros.</li>
+            <li><strong>Aspectos del puesto:</strong> posición organizativa y comunicaciones son <em>intrínsecos</em>; condiciones de trabajo y requisitos son <em>extrínsecos</em>.</li>
+            <li><strong>Objetivos RRHH:</strong> atraer, retener, motivar y desarrollar = <em>explícitos</em>; productividad y calidad de vida = <em>implícitos</em>; competitividad = <em>largo plazo</em>.</li>
+          </ul>
+        </article>
+
+        <article class="nb-tip-card">
+          <span class="nb-tip-kicker">Ejercicios numéricos UMU</span>
+          <h3>Checklist para no fallar las cuentas</h3>
+          <ul>
+            <li><strong>¿Horas al mes o al año?</strong> Si el enunciado da horas/mes (ej. 1.200 h/mes) y contratos anuales (1.800 h/año), multiplica primero por <strong>12 meses</strong>.</li>
+            <li><strong>Absentismo:</strong> réstalo a las horas disponibles por trabajador (<code>1.800 × (1 − 0,10) = 1.620 h</code>) antes de calcular la productividad.</li>
+            <li><strong>Planificación de plantilla:</strong> parte de la plantilla actual, <strong>resta</strong> jubilaciones, excedencias y rotación (% sobre plantilla actual), y <strong>suma</strong> las reincorporaciones.</li>
+            <li><strong>Comprueba el signo:</strong> si disponible &lt; necesaria → <em>contratar</em>; si disponible &gt; necesaria → <em>despedir / excedente</em>.</li>
+          </ul>
+        </article>
+
+        <article class="nb-tip-card is-wide">
+          <span class="nb-tip-kicker">Estrategia general</span>
+          <h3>Consejos para bordar cualquier examen tipo test</h3>
+          <ul>
+            <li><strong>Lee buscando trampas negativas:</strong> subraya mentalmente palabras como <em>«NO es un principio»</em>, <em>«INCORRECTA»</em> o <em>«EXCEPTO»</em> antes de mirar las opciones.</li>
+            <li><strong>Haz dos pasadas:</strong> en la primera contesta solo las que sabes seguro; deja las de cálculo o duda para la segunda vuelta para no atascarte ni perder tiempo.</li>
+            <li><strong>Descarta antes de elegir:</strong> elimina primero las 2 opciones imposibles (por palabras absolutas o definiciones cruzadas) y compara con calma solo las 2 restantes.</li>
+            <li><strong>Controla la penalización:</strong> si el examen resta por fallo (ej. −0,33), arriesga solo cuando hayas descartado con seguridad al menos 1 o 2 opciones; si no resta, no dejes ninguna en blanco.</li>
+            <li><strong>No cambies tu primera intuición sin motivo claro:</strong> cambia una respuesta solo si detectas un error lógico concreto al releer el enunciado.</li>
+          </ul>
+        </article>
+      </div>
+    `;
   }
 
   function renderDots(questions, currentAnswers, showGrades) {
@@ -429,6 +489,16 @@
     const isGradedView = Boolean(historyItem) || state.mode === "estudio" || state.submitted;
 
     questionsListEl.innerHTML = "";
+
+    if (state.activeTab === "consejos" && !historyItem) {
+      studioPillEl.textContent = "Guía de estudio";
+      navStripEl.hidden = true;
+      cardNavEl.hidden = true;
+      examSubmitBarEl.hidden = true;
+      summaryCardEl.hidden = true;
+      renderTipsSection();
+      return;
+    }
 
     if (questions.length === 0 && state.activeTab === "falladas" && !historyItem) {
       navStripEl.hidden = true;

@@ -42,6 +42,8 @@ body {
   font-family: var(--font-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
 }
 
 /* ---------- Topbar estilo NotebookLM ---------- */
@@ -70,12 +72,12 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #1a73e8, #6c5ce7);
+  background: linear-gradient(135deg, #5b46e8, #7c3aed);
   color: #ffffff;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.25);
+  box-shadow: 0 2px 8px rgba(91, 70, 232, 0.28);
 }
 
 .nb-title {
@@ -972,40 +974,227 @@ body {
   color: var(--nb-text-muted);
 }
 
-/* ---------- Responsive móvil ---------- */
+/* ---------- Responsive móvil (Mobile-first polish) ---------- */
 @media (max-width: 920px) {
   .nb-workspace {
-    grid-template-columns: 1fr;
-    padding: 0 0.75rem;
-    margin-top: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0.65rem;
+    margin: 0.75rem auto 2.5rem;
+    gap: 0.85rem;
   }
 
   .nb-sidebar {
-    position: static;
+    display: contents;
   }
 
-  .nb-sources-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .nb-sidebar > .nb-panel:first-child {
+    order: 1;
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border-radius: 16px;
   }
 
   .nb-studio {
-    padding: 1.05rem;
+    order: 2;
+    width: 100%;
+    padding: 0.9rem;
     border-radius: 18px;
   }
-}
 
-@media (max-width: 560px) {
-  .nb-topbar {
-    padding: 0.65rem 0.85rem;
+  .nb-coach-panel {
+    order: 3;
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .nb-history-panel {
+    order: 4;
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .nb-sidebar > .nb-panel:first-child .nb-panel-head {
+    margin-bottom: 0.55rem;
   }
 
   .nb-sources-list {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.5rem;
+    padding-bottom: 0.2rem;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nb-sources-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nb-source-card {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 158px;
+    max-width: 220px;
+    padding: 0.5rem 0.7rem;
+    border-radius: 12px;
+    gap: 0.55rem;
+    scroll-snap-align: start;
+  }
+
+  .nb-source-arrow {
+    display: none;
+  }
+
+  .nb-pdf-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 0.65rem;
+  }
+
+  .nb-source-title {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .nb-source-meta {
+    font-size: 0.7rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nb-studio-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .nb-controls-group {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .nb-segmented {
+    flex: 1 1 auto;
+    display: flex;
+  }
+
+  .nb-segmented .seg-btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.78rem;
+    min-height: 38px;
+  }
+
+  #btn-new-random {
+    width: 100%;
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nb-topbar {
+    padding: 0.55rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .nb-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .nb-title {
+    font-size: 0.95rem;
+  }
+
+  .nb-subtitle {
+    display: none;
+  }
+
+  .nb-student-pill {
+    padding: 0.2rem 0.55rem 0.2rem 0.25rem;
   }
 
   .nb-student-pill input {
-    width: 95px;
+    width: 72px;
+    font-size: 0.8rem;
+  }
+
+  .nb-btn-ghost {
+    padding: 0.38rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .nb-question-card {
+    padding: 0.9rem 0.85rem;
+    border-radius: 16px;
+  }
+
+  .nb-q-text {
+    font-size: 0.96rem;
+    line-height: 1.48;
+  }
+
+  .nb-option-btn {
+    padding: 0.72rem 0.8rem;
+    min-height: 46px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+  }
+
+  .nb-option-btn:active {
+    transform: scale(0.99);
+  }
+
+  .nb-card-nav {
+    position: sticky;
+    bottom: 0.5rem;
+    z-index: 25;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--nb-border);
+    border-radius: 16px;
+    padding: 0.5rem 0.65rem;
+    margin-top: 0.85rem;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.12);
+    gap: 0.5rem;
+  }
+
+  .nb-card-nav .nb-btn-secondary,
+  .nb-card-nav .nb-btn-primary {
+    min-height: 42px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.84rem;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .nb-card-counter {
+    font-size: 0.78rem;
+    min-width: 74px;
+    text-align: center;
+  }
+
+  .nb-mini-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .nb-metric {
+    padding: 0.45rem 0.25rem;
+  }
+
+  .nb-metric-val {
+    font-size: 0.95rem;
   }
 }
 

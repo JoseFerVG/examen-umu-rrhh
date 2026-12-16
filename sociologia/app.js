@@ -299,7 +299,11 @@
 
   function syncToolbarState() {
     document.querySelectorAll(".nb-source-card").forEach((btn) => {
-      btn.classList.toggle("active", !state.viewingHistoryId && btn.dataset.exam === state.activeTab);
+      const isActive = !state.viewingHistoryId && btn.dataset.exam === state.activeTab;
+      btn.classList.toggle("active", isActive);
+      if (isActive && window.innerWidth <= 920) {
+        btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
     });
     document.querySelectorAll("[data-mode]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.mode === state.mode);

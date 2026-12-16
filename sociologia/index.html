@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotebookLM · Sociología del Trabajo · UMU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <!-- Cabecera estilo NotebookLM -->
+  <header class="nb-topbar">
+    <div class="nb-topbar-left">
+      <div class="nb-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+          <path d="M8 7h6" />
+          <path d="M8 11h8" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="nb-title">Sociología del Trabajo · UMU</h1>
+        <p class="nb-subtitle">Cuaderno de exámenes · 1 oficial (40) + 4 simulacros (130) · 170 preguntas</p>
+      </div>
+    </div>
+
+    <div class="nb-topbar-right">
+      <span class="nb-saved-pill" id="saved-pill" title="Tu progreso se guarda automáticamente en este dispositivo">
+        ✓ Guardado local
+      </span>
+      <div class="nb-student-pill">
+        <span class="nb-avatar" id="nb-avatar">R</span>
+        <input
+          id="student-name"
+          type="text"
+          placeholder="Tu nombre..."
+          autocomplete="name"
+          aria-label="Tu nombre"
+        />
+      </div>
+      <button class="nb-btn-ghost" id="btn-reset" title="Reiniciar respuestas del examen actual">
+        ↻ Reiniciar
+      </button>
+    </div>
+  </header>
+
+  <!-- Layout principal estilo NotebookLM -->
+  <div class="nb-workspace">
+    <!-- Panel izquierdo: Fuentes, Progreso e Historial -->
+    <aside class="nb-sidebar">
+      <section class="nb-panel">
+        <div class="nb-panel-head">
+          <h2>Fuentes y Exámenes</h2>
+          <span class="nb-chip-count">3 PDFs</span>
+        </div>
+        <div class="nb-sources-list" role="tablist" aria-label="Seleccionar examen">
+          <button class="nb-source-card active" data-exam="enero-2024">
+            <span class="nb-pdf-badge">PDF</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Oficial Enero 23/24</span>
+              <span class="nb-source-meta">40 preguntas · Examen real</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="simulacro-1">
+            <span class="nb-pdf-badge is-mix">S1</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Simulacro 1 · T.1-3</span>
+              <span class="nb-source-meta">30 preguntas · Paradigmas y Fordismo</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="simulacro-2">
+            <span class="nb-pdf-badge is-mix">S2</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Simulacro 2 · T.4-5</span>
+              <span class="nb-source-meta">30 preguntas · Crisis y Flexibilidad</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="simulacro-3">
+            <span class="nb-pdf-badge is-mix">S3</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Simulacro 3 · T.5-6</span>
+              <span class="nb-source-meta">30 preguntas · Mercado y Org.</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="simulacro-4">
+            <span class="nb-pdf-badge is-mix">S4</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Simulacro 4 · Global</span>
+              <span class="nb-source-meta">40 preguntas · Todo el temario</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="banco-170">
+            <span class="nb-pdf-badge is-bank">170</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Banco completo</span>
+              <span class="nb-source-meta">170 preguntas con respuestas</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="aleatorio-40">
+            <span class="nb-pdf-badge is-mix">40</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Test aleatorio</span>
+              <span class="nb-source-meta">40 preguntas al azar del banco</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="consejos">
+            <span class="nb-pdf-badge is-tips">💡</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Consejos y Sesgos</span>
+              <span class="nb-source-meta">Patrones UMU y trucos tipo test</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card is-mistakes" data-exam="falladas" id="btn-mistakes" hidden>
+            <span class="nb-pdf-badge is-err">!</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Repasar falladas</span>
+              <span class="nb-source-meta"><span id="mistakes-count">0</span> pendientes</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tarjeta "¿Qué tal vas?" en tiempo real -->
+      <section class="nb-panel nb-coach-panel" aria-live="polite">
+        <div class="nb-panel-head">
+          <h2>¿Qué tal vas?</h2>
+          <span class="nb-live-dot" title="Seguimiento en vivo"></span>
+        </div>
+
+        <div class="nb-coach-status" id="coach-status">
+          <div class="nb-coach-grade-row">
+            <div>
+              <span class="nb-coach-label">Nota estimada</span>
+              <div class="nb-coach-grade" id="coach-grade">—</div>
+            </div>
+            <div class="nb-coach-ring" id="coach-accuracy-pill">0% acierto</div>
+          </div>
+
+          <div class="nb-progress-track" aria-hidden="true">
+            <div class="nb-progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+
+          <div class="nb-mini-metrics">
+            <div class="nb-metric">
+              <span class="nb-metric-val" id="stat-answered">0/40</span>
+              <span class="nb-metric-lbl">Hechas</span>
+            </div>
+            <div class="nb-metric is-ok">
+              <span class="nb-metric-val" id="stat-correct">0</span>
+              <span class="nb-metric-lbl">Aciertos</span>
+            </div>
+            <div class="nb-metric is-bad">
+              <span class="nb-metric-val" id="stat-wrong">0</span>
+              <span class="nb-metric-lbl">Fallos</span>
+            </div>
+            <div class="nb-metric is-streak">
+              <span class="nb-metric-val" id="stat-streak">0</span>
+              <span class="nb-metric-lbl">Racha</span>
+            </div>
+          </div>
+
+          <p class="nb-coach-message" id="coach-message">
+            Elige una respuesta para empezar. Si fallas alguna, te explico por qué falla y cómo razonar la buena.
+          </p>
+        </div>
+      </section>
+
+      <!-- Historial de exámenes enviados -->
+      <section class="nb-panel nb-history-panel">
+        <div class="nb-panel-head">
+          <h2>Historial guardado</h2>
+          <button class="nb-link-clear" id="btn-clear-history" hidden>Borrar</button>
+        </div>
+        <div class="nb-history-list" id="history-list">
+          <p class="nb-history-empty">Aún no has enviado ningún examen. Cuando entregues uno, quedará guardado aquí.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Panel derecho: Studio de Cuestionario -->
+    <main class="nb-studio">
+      <!-- Banner cuando se está revisando un examen del historial -->
+      <div class="nb-history-banner" id="history-banner" hidden>
+        <div>
+          <strong>Revisando intento guardado:</strong>
+          <span id="history-banner-info"></span>
+        </div>
+        <button class="nb-btn-secondary" id="btn-exit-history">Volver al modo actual</button>
+      </div>
+
+      <div class="nb-studio-bar">
+        <div class="nb-studio-heading">
+          <span class="nb-studio-pill" id="studio-pill">Cuestionario</span>
+          <h2 id="sheet-subtitle">Examen oficial · Enero 23/24</h2>
+        </div>
+
+        <div class="nb-controls-group">
+          <button class="nb-btn-secondary" id="btn-new-random" hidden>🎲 Nuevo test (40)</button>
+
+          <div class="nb-segmented" role="group" aria-label="Modo de corrección">
+            <button class="seg-btn active" data-mode="estudio">Modo Estudio</button>
+            <button class="seg-btn" data-mode="examen">Modo Examen</button>
+          </div>
+
+          <div class="nb-segmented" role="group" aria-label="Vista">
+            <button class="seg-btn active" data-view="tarjeta">Tarjeta</button>
+            <button class="seg-btn" data-view="lista">Lista</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navegación rápida compacta de preguntas -->
+      <div class="nb-nav-strip" id="nav-strip">
+        <div class="nb-question-dots" id="question-dots" aria-label="Navegación rápida de preguntas"></div>
+        <div class="nb-nav-strip-tools" id="nav-strip-tools" hidden>
+          <input
+            type="number"
+            id="jump-input"
+            class="nb-jump-input"
+            min="1"
+            placeholder="Ir a #"
+            aria-label="Ir a número de pregunta"
+          />
+          <button type="button" class="nb-map-toggle" id="btn-toggle-map">Mapa ▾</button>
+        </div>
+      </div>
+
+      <!-- Contenedor de preguntas -->
+      <section class="nb-questions-area" id="questions-list" aria-live="polite"></section>
+
+      <!-- Navegación anterior/siguiente en vista tarjeta -->
+      <div class="nb-card-nav" id="card-nav">
+        <button class="nb-btn-secondary" id="btn-prev">← Anterior</button>
+        <span class="nb-card-counter" id="card-counter">Pregunta 1 de 40</span>
+        <button class="nb-btn-primary" id="btn-next">Siguiente →</button>
+      </div>
+
+      <!-- Barra de entrega en Modo Examen (o guardar en historial en Modo Estudio) -->
+      <div class="nb-submit-bar" id="exam-submit-bar" hidden>
+        <p class="nb-submit-note" id="submit-note">Cuando termines de responder, pulsa para corregir todo el examen y guardarlo en tu historial.</p>
+        <button class="nb-btn-primary" id="btn-submit-exam">Entregar y guardar en historial</button>
+      </div>
+
+      <!-- Tarjeta de resumen final -->
+      <section class="nb-summary-card" id="summary-card" hidden>
+        <div class="nb-summary-top">
+          <div>
+            <span class="nb-studio-pill">Resultado guardado en historial</span>
+            <h3 id="summary-title">¡Examen completado!</h3>
+          </div>
+          <div class="nb-summary-grade" id="summary-grade">0,00 / 10</div>
+        </div>
+        <p class="nb-summary-detail" id="summary-detail"></p>
+        <div class="nb-summary-actions">
+          <button class="nb-btn-secondary" id="btn-review-mistakes" hidden>Repasar solo las falladas</button>
+          <button class="nb-btn-primary" id="btn-retry-exam">Repetir este examen</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/official_exam.js?v=1"></script>
+  <script src="data/simulacros_1_2.js?v=1"></script>
+  <script src="data/simulacros_3_4.js?v=1"></script>
+  <script src="data/exams.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

@@ -22,7 +22,7 @@
       </div>
       <div>
         <h1 class="nb-title">Psicología del Trabajo · UMU</h1>
-        <p class="nb-subtitle">Cuaderno de examen · Test Wuolah (30 preguntas) · Explicado paso a paso</p>
+        <p class="nb-subtitle">Cuaderno de exámenes · 5 tests (Wuolah + PTO 1–4) · 206 preguntas explicadas</p>
       </div>
     </div>
 
@@ -53,23 +53,68 @@
       <section class="nb-panel">
         <div class="nb-panel-head">
           <h2>Fuentes y Exámenes</h2>
-          <span class="nb-chip-count">Wuolah</span>
+          <span class="nb-chip-count">5 tests</span>
         </div>
         <div class="nb-sources-list" role="tablist" aria-label="Seleccionar examen">
           <button class="nb-source-card active" data-exam="wuolah-31">
             <span class="nb-pdf-badge">TEST</span>
             <div class="nb-source-info">
-              <span class="nb-source-title">Test Wuolah completo</span>
-              <span class="nb-source-meta">30 preguntas (1–31) · Con respuestas</span>
+              <span class="nb-source-title">Test Wuolah</span>
+              <span class="nb-source-meta">30 preguntas (1–31) · Capturas</span>
             </div>
             <span class="nb-source-arrow">›</span>
           </button>
 
-          <button class="nb-source-card" data-exam="aleatorio-15">
-            <span class="nb-pdf-badge is-mix">15</span>
+          <button class="nb-source-card" data-exam="pto-1">
+            <span class="nb-pdf-badge">P1</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Examen PTO 1.0</span>
+              <span class="nb-source-meta">40 preguntas · Resumen UMU</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="pto-2">
+            <span class="nb-pdf-badge">P2</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Examen PTO 2.0</span>
+              <span class="nb-source-meta">50 preguntas · Caso Bass + temario</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="pto-3">
+            <span class="nb-pdf-badge">P3</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Examen PTO 3.0</span>
+              <span class="nb-source-meta">59 preguntas · Conflicto y Negociación</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="pto-4">
+            <span class="nb-pdf-badge">P4</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Psicología 4.0</span>
+              <span class="nb-source-meta">27 preguntas · Repaso general</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="banco-206">
+            <span class="nb-pdf-badge is-bank">206</span>
+            <div class="nb-source-info">
+              <span class="nb-source-title">Banco completo</span>
+              <span class="nb-source-meta">206 preguntas con respuestas</span>
+            </div>
+            <span class="nb-source-arrow">›</span>
+          </button>
+
+          <button class="nb-source-card" data-exam="aleatorio-40">
+            <span class="nb-pdf-badge is-mix">40</span>
             <div class="nb-source-info">
               <span class="nb-source-title">Test aleatorio</span>
-              <span class="nb-source-meta">15 preguntas al azar del test</span>
+              <span class="nb-source-meta">40 preguntas al azar del banco</span>
             </div>
             <span class="nb-source-arrow">›</span>
           </button>
@@ -169,7 +214,7 @@
         </div>
 
         <div class="nb-controls-group">
-          <button class="nb-btn-secondary" id="btn-new-random" hidden>🎲 Nuevo test (15)</button>
+          <button class="nb-btn-secondary" id="btn-new-random" hidden>🎲 Nuevo test (40)</button>
 
           <div class="nb-segmented" role="group" aria-label="Modo de corrección">
             <button class="seg-btn active" data-mode="estudio">Modo Estudio</button>
@@ -234,7 +279,11 @@
   </div>
 
   <script src="data/wuolah_test.js?v=1"></script>
-  <script src="data/exams.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="data/pto_1.js?v=1"></script>
+  <script src="data/pto_2.js?v=1"></script>
+  <script src="data/pto_3.js?v=1"></script>
+  <script src="data/pto_4.js?v=1"></script>
+  <script src="data/exams.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

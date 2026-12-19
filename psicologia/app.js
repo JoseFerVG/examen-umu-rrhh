@@ -97,7 +97,7 @@
   function loadSession() {
     const saved = safeParse(STORAGE_SESSION, null);
     if (!saved || typeof saved !== "object") return { ...defaultSession };
-    const validTabs = ["wuolah-31", "aleatorio-15", "consejos", "falladas"];
+    const validTabs = ["wuolah-31", "pto-1", "pto-2", "pto-3", "pto-4", "banco-206", "aleatorio-40", "consejos", "falladas"];
     const activeTab = validTabs.includes(saved.activeTab) ? saved.activeTab : "wuolah-31";
     return {
       ...defaultSession,
@@ -202,7 +202,7 @@
 
   function ensureRandomPool() {
     if (BANK_PSICO.length === 0) return [];
-    if (state.randomPool.length === 15) return state.randomPool;
+    if (state.randomPool.length === 40) return state.randomPool;
     return generateNewRandomPool();
   }
 
@@ -212,7 +212,7 @@
       const j = Math.floor(Math.random() * (i + 1));
       [nums[i], nums[j]] = [nums[j], nums[i]];
     }
-    state.randomPool = nums.slice(0, Math.min(15, nums.length));
+    state.randomPool = nums.slice(0, Math.min(40, nums.length));
     saveSession();
     return state.randomPool;
   }
@@ -226,7 +226,7 @@
       }
     }
 
-    if (["wuolah-31"].includes(state.activeTab)) {
+    if (["wuolah-31", "pto-1", "pto-2", "pto-3", "pto-4"].includes(state.activeTab)) {
       const exam = EXAMS[state.activeTab];
       return exam.questions.map((q) => ({
         ...q,
@@ -236,16 +236,16 @@
       }));
     }
 
-    if (state.activeTab === "wuolah-31") {
+    if (state.activeTab === "banco-206") {
       return BANK_PSICO.map((q) => ({
         ...q,
-        examId: "wuolah-31",
-        examShort: "Banco 170",
-        key: qKey("wuolah-31", q.number),
+        examId: "banco-206",
+        examShort: "Banco 206",
+        key: qKey("banco-206", q.number),
       }));
     }
 
-    if (state.activeTab === "aleatorio-15") {
+    if (state.activeTab === "aleatorio-40") {
       const pool = ensureRandomPool();
       const byNum = new Map(BANK_PSICO.map((q) => [q.number, q]));
       return pool
@@ -253,9 +253,9 @@
         .filter(Boolean)
         .map((q) => ({
           ...q,
-          examId: "aleatorio-15",
+          examId: "aleatorio-40",
           examShort: `Banco #${q.number}`,
-          key: qKey("wuolah-31", q.number),
+          key: qKey("banco-206", q.number),
         }));
     }
 
@@ -282,17 +282,17 @@
   function getActiveTitle(tabId = state.activeTab) {
     if (tabId === "wuolah-31") return EXAMS["wuolah-31"].title;
     if (EXAMS[tabId]) return EXAMS[tabId].title;
-    if (tabId === "wuolah-31") return "Test Wuolah completo (30 preguntas)";
-    if (tabId === "aleatorio-15") return "Test aleatorio (15 preguntas del test)";
+    if (tabId === "banco-206") return "Banco completo (206 preguntas)";
+    if (tabId === "aleatorio-40") return "Test aleatorio (40 preguntas del banco)";
     if (tabId === "consejos") return "Consejos y claves de Psicología del Trabajo";
     return "Repaso de preguntas falladas";
   }
 
   function getShortTitle(tabId = state.activeTab) {
-    if (tabId === "wuolah-31") return "Enero 23/24";
-    if (EXAMS[tabId]) return EXAMS[tabId].shortTitle;
     if (tabId === "wuolah-31") return "Test Wuolah";
-    if (tabId === "aleatorio-15") return "Test aleatorio (15)";
+    if (EXAMS[tabId]) return EXAMS[tabId].shortTitle;
+    if (tabId === "banco-206") return "Banco 206 preg.";
+    if (tabId === "aleatorio-40") return "Test aleatorio (40)";
     if (tabId === "consejos") return "Consejos y Sesgos";
     return "Repaso falladas";
   }
@@ -311,7 +311,7 @@
     document.querySelectorAll("[data-view]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.view === state.view);
     });
-    btnNewRandomEl.hidden = Boolean(state.viewingHistoryId) || state.activeTab !== "aleatorio-15";
+    btnNewRandomEl.hidden = Boolean(state.viewingHistoryId) || state.activeTab !== "aleatorio-40";
   }
 
   function renderTipsSection() {

@@ -1,18 +1,20 @@
 // Ensamblador de exámenes y banco completo - Psicología del Trabajo y las Organizaciones (UMU)
-// Combina Test Wuolah (30) + PTO 1.0 (40) + PTO 2.0 (50) + PTO 3.0 (59) + PTO 4.0 (27) = 206 preguntas.
+// Combina Test Wuolah (30) + PTO 1.0 (40) + PTO 2.0 (50) + PTO 3.0 (59) + PTO 4.0 (27) + Tema 1 y 2 (15) + Tema 4 (10) = 231 preguntas.
 
 window.PSICO_EXAMS = {
   ...(window.PSICO_WUOLAH_TEST || {}),
   ...(window.PSICO_PTO_1 || {}),
   ...(window.PSICO_PTO_2 || {}),
   ...(window.PSICO_PTO_3 || {}),
-  ...(window.PSICO_PTO_4 || {})
+  ...(window.PSICO_PTO_4 || {}),
+  ...(window.PSICO_TEMA_1_2 || {}),
+  ...(window.PSICO_TEMA_4 || {})
 };
 
 window.PSICO_BANK = (() => {
   const bank = [];
   let seq = 1;
-  const order = ["wuolah-31", "pto-1", "pto-2", "pto-3", "pto-4"];
+  const order = ["wuolah-31", "pto-1", "pto-2", "pto-3", "pto-4", "tema-1-2", "tema-4"];
   for (const examId of order) {
     const exam = window.PSICO_EXAMS[examId];
     if (!exam || !Array.isArray(exam.questions)) continue;

@@ -97,8 +97,9 @@
   function loadSession() {
     const saved = safeParse(STORAGE_SESSION, null);
     if (!saved || typeof saved !== "object") return { ...defaultSession };
-    const validTabs = ["wuolah-31", "pto-1", "pto-2", "pto-3", "pto-4", "banco-206", "aleatorio-40", "consejos", "falladas"];
-    const activeTab = validTabs.includes(saved.activeTab) ? saved.activeTab : "wuolah-31";
+    const validTabs = ["wuolah-31", "pto-1", "pto-2", "pto-3", "pto-4", "tema-1-2", "tema-4", "banco-231", "aleatorio-40", "consejos", "falladas"];
+    const mappedTab = saved.activeTab === "banco-206" ? "banco-231" : saved.activeTab;
+    const activeTab = validTabs.includes(mappedTab) ? mappedTab : "wuolah-31";
     return {
       ...defaultSession,
       ...saved,
@@ -186,16 +187,21 @@
 
   function buildQuestionMap() {
     const map = {};
-    ["wuolah-31"].forEach((id) => {
-      const exam = EXAMS[id];
+    Object.values(EXAMS).forEach((exam) => {
+      if (!exam || !Array.isArray(exam.questions)) return;
       exam.questions.forEach((q) => {
         const key = qKey(exam.id, q.number);
         map[key] = { ...q, examId: exam.id, examShort: exam.shortTitle, key };
       });
     });
     BANK_PSICO.forEach((q) => {
-      const key = qKey("wuolah-31", q.number);
-      map[key] = { ...q, examId: "wuolah-31", examShort: "Banco 170", key };
+      const key = qKey("banco-231", q.number);
+      map[key] = { ...q, examId: "banco-231", examShort: "Banco 231", key };
+      // Compatibilidad con claves antiguas del historial
+      const legacyKey = qKey("banco-206", q.number);
+      if (!map[legacyKey]) {
+        map[legacyKey] = { ...q, examId: "banco-231", examShort: "Banco 231", key: legacyKey };
+      }
     });
     return map;
   }
@@ -226,7 +232,7 @@
       }
     }
 
-    if (["wuolah-31", "pto-1", "pto-2", "pto-3", "pto-4"].includes(state.activeTab)) {
+    if (EXAMS[state.activeTab]) {
       const exam = EXAMS[state.activeTab];
       return exam.questions.map((q) => ({
         ...q,
@@ -236,12 +242,12 @@
       }));
     }
 
-    if (state.activeTab === "banco-206") {
+    if (state.activeTab === "banco-231") {
       return BANK_PSICO.map((q) => ({
         ...q,
-        examId: "banco-206",
-        examShort: "Banco 206",
-        key: qKey("banco-206", q.number),
+        examId: "banco-231",
+        examShort: "Banco 231",
+        key: qKey("banco-231", q.number),
       }));
     }
 
@@ -255,7 +261,7 @@
           ...q,
           examId: "aleatorio-40",
           examShort: `Banco #${q.number}`,
-          key: qKey("banco-206", q.number),
+          key: qKey("banco-231", q.number),
         }));
     }
 
@@ -282,7 +288,7 @@
   function getActiveTitle(tabId = state.activeTab) {
     if (tabId === "wuolah-31") return EXAMS["wuolah-31"].title;
     if (EXAMS[tabId]) return EXAMS[tabId].title;
-    if (tabId === "banco-206") return "Banco completo (206 preguntas)";
+    if (tabId === "banco-231") return "Banco completo (231 preguntas)";
     if (tabId === "aleatorio-40") return "Test aleatorio (40 preguntas del banco)";
     if (tabId === "consejos") return "Consejos y claves de Psicología del Trabajo";
     return "Repaso de preguntas falladas";
@@ -291,7 +297,7 @@
   function getShortTitle(tabId = state.activeTab) {
     if (tabId === "wuolah-31") return "Test Wuolah";
     if (EXAMS[tabId]) return EXAMS[tabId].shortTitle;
-    if (tabId === "banco-206") return "Banco 206 preg.";
+    if (tabId === "banco-231") return "Banco 231 preg.";
     if (tabId === "aleatorio-40") return "Test aleatorio (40)";
     if (tabId === "consejos") return "Consejos y Sesgos";
     return "Repaso falladas";
